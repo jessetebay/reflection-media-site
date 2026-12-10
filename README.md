@@ -43,6 +43,15 @@ The `Tell Us About Your Project` form submits to Formspree. Its email workflow s
 
 To change the form, copy the public `https://formspree.io/f/...` endpoint from the [Formspree dashboard](https://formspree.io/forms/) into `data-formspree-url` on the homepage inquiry form. Do not use an API key here. Send one labeled test inquiry and check the target inbox. If no endpoint is configured, the form opens an email draft instead. The production site records a `generate_lead` event only after Formspree accepts a submission; it does not include form field values.
 
+## Homepage analytics
+
+The homepage sends two GA4 engagement events, once per milestone or section per page load:
+
+- `homepage_scroll_depth`: `homepage_depth` is `25%`, `50%`, `75%`, or `90%`, measured at the bottom of the viewport while scrolling.
+- `homepage_section_reached`: `homepage_section` is Featured Projects, Services, Work, or Contact. A visible slice must stay on screen for one second.
+
+In GA4, report on the event-scoped dimensions **Homepage Scroll Depth** (`homepage_depth`) and **Homepage Section** (`homepage_section`). Use these events separately from the built-in `scroll` event and the `generate_lead` key event. The new events do not record form contents or session recordings, and the homepage disables Google Analytics transmission on localhost.
+
 ## Deploy
 
 ### Vercel (fastest)

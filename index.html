@@ -11,6 +11,7 @@
 <meta name="theme-color" content="#0A0A0A" />
 <link rel="preload" as="image" href="images/vimeo-1189550658.jpg" />
 <script src="site.js" defer></script>
+<script src="homepage-analytics.js" defer></script>
 
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Reflection Media" />
@@ -29,6 +30,9 @@
 <link rel="preconnect" href="https://www.googletagmanager.com">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XQBWXLCRM1"></script>
 <script>
+  if (['localhost', '127.0.0.1'].includes(location.hostname)) {
+    window['ga-disable-G-XQBWXLCRM1'] = true;
+  }
   window.dataLayer = window.dataLayer || [];
   function gtag(){ dataLayer.push(arguments); }
   gtag('js', new Date());
@@ -1321,7 +1325,7 @@
     </button>
   </section>
 
-  <section class="featured" aria-labelledby="featured-title">
+  <section class="featured" aria-labelledby="featured-title" data-home-section="Featured Projects">
     <div class="container">
       <h2 class="h-section" id="featured-title">Featured <em>projects</em>.</h2>
       <div class="featured-grid">
@@ -1372,7 +1376,7 @@
   </section>
 
   <!-- ============ SERVICES ============ -->
-  <section class="services section-pad" id="services">
+  <section class="services section-pad" id="services" data-home-section="Services">
     <div class="container">
       <div class="services-head">
         <span class="label" style="margin-bottom:0;">Services / What We Create</span>
@@ -1432,7 +1436,7 @@
   </section>
 
   <!-- ============ WORK ============ -->
-  <section class="work" id="work">
+  <section class="work" id="work" data-home-section="Work">
     <div class="container">
       <div class="work-head">
         <span class="label" style="margin-bottom:0;">Selected Work</span>
@@ -1619,7 +1623,7 @@
   </section>
 
   <!-- ============ FINAL CTA ============ -->
-  <section class="final" id="contact">
+  <section class="final" id="contact" data-home-section="Contact">
     <span class="label" style="justify-content:center;">Let's talk</span>
     <h2>Let's build something <em>that works.</em></h2>
     <p>Book 30 minutes on Google Meet to talk through your goals, timeline, and next steps.</p>
