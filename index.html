@@ -1140,69 +1140,6 @@
     border-color: var(--ivory);
     background: rgba(244,239,230,0.06);
   }
-  .inquiry-dialog {
-    width: min(calc(100% - 32px), 520px);
-    max-height: calc(100dvh - 32px);
-    padding: 26px;
-    border: 1px solid var(--rule-dark);
-    border-radius: 6px;
-    background: var(--ivory);
-    color: var(--black);
-    text-align: left;
-    overflow: auto;
-  }
-  .inquiry-dialog::backdrop { background: rgba(10,10,10,0.68); }
-  .final .inquiry-dialog h2 {
-    margin: 0 44px 20px 0;
-    max-width: none;
-    font-size: 34px;
-    line-height: 1.04;
-    letter-spacing: 0;
-  }
-  .inquiry-close { position: absolute; top: 12px; right: 12px; }
-  .inquiry-close button {
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    background: none;
-    color: inherit;
-    border: 0;
-    cursor: pointer;
-  }
-  .inquiry-close svg { width: 20px; height: 20px; }
-  .inquiry-form { display: grid; gap: 8px; }
-  .inquiry-form label { margin-top: 4px; font-weight: 500; }
-  .inquiry-form input,
-  .inquiry-form textarea {
-    width: 100%;
-    min-width: 0;
-    padding: 10px;
-    border: 1px solid rgba(10,10,10,0.5);
-    border-radius: 4px;
-    background: var(--white);
-    color: inherit;
-    font: inherit;
-  }
-  .inquiry-form textarea { resize: vertical; }
-  .inquiry-submit {
-    justify-self: start;
-    min-height: 44px;
-    margin-top: 8px;
-    padding: 10px 18px;
-    border: 1px solid var(--black);
-    border-radius: 999px;
-    background: var(--black);
-    color: var(--ivory);
-    font: inherit;
-    cursor: pointer;
-  }
-  .final .inquiry-dialog p { margin: 16px 0 0; font-size: 14px; }
-  .final .inquiry-dialog .inquiry-status:empty { margin: 0; }
-  .final .inquiry-dialog .inquiry-status { opacity: 1; }
-  .inquiry-status[data-error] { color: #8e2525; }
-  .inquiry-submit[aria-disabled="true"] { cursor: wait; opacity: 0.72; }
-  .inquiry-dialog p a { text-decoration: underline; overflow-wrap: anywhere; }
   @media (max-width: 720px) {
     .final .cta-row {
       width: min(100%, 380px);
@@ -1293,6 +1230,7 @@
   }
 </style>
 <link rel="stylesheet" href="navigation.css" />
+<link rel="stylesheet" href="inquiry.css" />
 </head>
 
 <body>
@@ -1329,7 +1267,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
           </button>
           <div class="nav-group-menu" id="service-pages">
-            <a href="#services">All Services</a>
+            <a href="#services">Brand &amp; Business Video</a>
             <a href="services/event-production/">Corporate Events &amp; Livestreaming</a>
           </div>
         </div>
@@ -1693,6 +1631,9 @@
         Tell Us About Your Project <span class="arrow">→</span>
       </a>
     </div>
+  </section>
+  </main>
+
     <dialog class="inquiry-dialog" id="project-inquiry" aria-labelledby="inquiry-title">
       <form method="dialog" class="inquiry-close">
         <button type="submit" aria-label="Close project inquiry">
@@ -1701,19 +1642,23 @@
       </form>
       <h2 id="inquiry-title">Tell us about your project.</h2>
       <form class="inquiry-form" method="dialog" data-formspree-url="https://formspree.io/f/mkjbodyy">
+        <label for="inquiry-type">Inquiry type</label>
+        <select id="inquiry-type" name="inquiry_type">
+          <option value="Project">Project</option>
+          <option value="Event">Event</option>
+        </select>
         <label for="inquiry-name">Name</label>
         <input id="inquiry-name" name="name" autocomplete="name" maxlength="100" required autofocus />
         <label for="inquiry-email">Email</label>
         <input id="inquiry-email" name="email" type="email" autocomplete="email" maxlength="254" required />
-        <label for="inquiry-project">Project details</label>
+        <label for="inquiry-project" data-details-label>Project details</label>
+        <p id="inquiry-event-hint" class="inquiry-hint" hidden>Include your date, venue, and whether you need filming, livestreaming, or both.</p>
         <textarea id="inquiry-project" name="project" rows="4" maxlength="1500" required></textarea>
         <button class="inquiry-submit" type="submit">Open Email Draft</button>
       </form>
       <p class="inquiry-status" role="status" aria-atomic="true"></p>
       <p><a href="mailto:info@reflectionmedia.io">Email info@reflectionmedia.io</a></p>
     </dialog>
-  </section>
-  </main>
 
   <!-- ============ FOOTER ============ -->
   <footer>

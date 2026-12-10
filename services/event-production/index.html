@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="../../work/case-study.css" />
 <link rel="stylesheet" href="../../navigation.css" />
 <link rel="stylesheet" href="events.css" />
+<link rel="stylesheet" href="../../inquiry.css" />
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XQBWXLCRM1"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -55,7 +56,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
         </button>
         <div class="nav-group-menu" id="service-pages">
-          <a href="../../#services">All Services</a>
+          <a href="../../#services">Brand &amp; Business Video</a>
           <span class="is-current" aria-current="page">Corporate Events &amp; Livestreaming</span>
         </div>
       </div>
@@ -72,7 +73,7 @@
       <span class="eyebrow">Event Video Production</span>
       <h1>Corporate Events &amp; <em>Livestreaming.</em></h1>
       <p class="summary">From convention floors to live stages, we film the moments you want to share, with coverage for people in the room and those watching from anywhere.</p>
-      <a class="btn dark" href="mailto:info@reflectionmedia.io?subject=Event%20Inquiry">Tell Us About Your Event <span aria-hidden="true">&rarr;</span></a>
+      <a class="btn dark" href="mailto:info@reflectionmedia.io?subject=Event%20Inquiry" data-project-inquiry="Event">Tell Us About Your Event <span aria-hidden="true">&rarr;</span></a>
     </div>
   </section>
 
@@ -122,11 +123,37 @@
     <h2>Planning an <em>event?</em></h2>
     <p>Send your date, venue, and what you'd like to film or stream. We'll talk through the coverage that makes sense for your event.</p>
     <div class="btn-row">
-      <a class="btn dark" href="mailto:info@reflectionmedia.io?subject=Event%20Inquiry">Tell Us About Your Event <span aria-hidden="true">&rarr;</span></a>
+      <a class="btn dark" href="mailto:info@reflectionmedia.io?subject=Event%20Inquiry" data-project-inquiry="Event">Tell Us About Your Event <span aria-hidden="true">&rarr;</span></a>
     </div>
-    <a class="back-link" href="../../#services">Back to all services</a>
+    <a class="back-link" href="../../#services">Back to Brand &amp; Business Video</a>
   </section>
 </main>
+
+<dialog class="inquiry-dialog" id="project-inquiry" aria-labelledby="inquiry-title">
+  <form method="dialog" class="inquiry-close">
+    <button type="submit" aria-label="Close event inquiry">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+  </form>
+  <h2 id="inquiry-title">Tell us about your event.</h2>
+  <form class="inquiry-form" method="dialog" data-formspree-url="https://formspree.io/f/mkjbodyy">
+    <label for="inquiry-type">Inquiry type</label>
+    <select id="inquiry-type" name="inquiry_type">
+      <option value="Project">Project</option>
+      <option value="Event" selected>Event</option>
+    </select>
+    <label for="inquiry-name">Name</label>
+    <input id="inquiry-name" name="name" autocomplete="name" maxlength="100" required autofocus />
+    <label for="inquiry-email">Email</label>
+    <input id="inquiry-email" name="email" type="email" autocomplete="email" maxlength="254" required />
+    <label for="inquiry-project" data-details-label>Event details</label>
+    <p id="inquiry-event-hint" class="inquiry-hint">Include your date, venue, and whether you need filming, livestreaming, or both.</p>
+    <textarea id="inquiry-project" name="project" rows="4" maxlength="1500" aria-describedby="inquiry-event-hint" required></textarea>
+    <button class="inquiry-submit" type="submit">Open Email Draft</button>
+  </form>
+  <p class="inquiry-status" role="status" aria-atomic="true"></p>
+  <p><a href="mailto:info@reflectionmedia.io">Email info@reflectionmedia.io</a></p>
+</dialog>
 
 <footer><div class="foot"><span>&copy; 2021 by Reflection Media.</span><span>Reflect Your Vision.</span></div></footer>
 </body>

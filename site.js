@@ -124,6 +124,19 @@ if (inquiry && typeof inquiry.showModal === 'function') {
   const form = inquiry.querySelector('.inquiry-form');
   const submit = form.querySelector('.inquiry-submit');
   const status = inquiry.querySelector('.inquiry-status');
+  const title = inquiry.querySelector('#inquiry-title');
+  const type = form.elements.inquiry_type;
+  const details = form.elements.project;
+  const detailsLabel = form.querySelector('[data-details-label]');
+  const hint = form.querySelector('.inquiry-hint');
+  const updateInquiryType = () => {
+    const isEvent = type.value === 'Event';
+    title.textContent = isEvent ? 'Tell us about your event.' : 'Tell us about your project.';
+    detailsLabel.textContent = isEvent ? 'Event details' : 'Project details';
+    hint.hidden = !isEvent;
+    if (isEvent) details.setAttribute('aria-describedby', hint.id);
+    else details.removeAttribute('aria-describedby');
+  };
   const endpoint = form.dataset.formspreeUrl;
   const canSend = /^https:\/\/formspree\.io\/f\/[a-z0-9]+$/i.test(endpoint);
   const setStatus = (message, error = false) => {
@@ -133,11 +146,16 @@ if (inquiry && typeof inquiry.showModal === 'function') {
   let sending = false;
 
   if (canSend) submit.textContent = 'Send Inquiry';
-  document.querySelector('[data-project-inquiry]').addEventListener('click', (event) => {
-    if (!isPlainClick(event)) return;
-    event.preventDefault();
-    inquiry.showModal();
-  });
+  type.addEventListener('change', updateInquiryType);
+  for (const trigger of document.querySelectorAll('[data-project-inquiry]')) {
+    trigger.addEventListener('click', (event) => {
+      if (!isPlainClick(event)) return;
+      event.preventDefault();
+      type.value = trigger.dataset.projectInquiry === 'Event' ? 'Event' : 'Project';
+      updateInquiryType();
+      inquiry.showModal();
+    });
+  }
   inquiry.addEventListener('close', () => {
     if (!sending) setStatus('');
   });
@@ -145,12 +163,13 @@ if (inquiry && typeof inquiry.showModal === 'function') {
     event.preventDefault();
     if (sending) return;
     const fields = new FormData(form);
+    const isEvent = fields.get('inquiry_type') === 'Event';
     if (canSend) {
       sending = true;
       submit.setAttribute('aria-disabled', 'true');
       submit.textContent = 'Sending...';
       setStatus('Sending your inquiry...');
-      fields.set('subject', 'New inquiry from Reflection Media');
+      fields.set('subject', isEvent ? 'New event inquiry from Reflection Media' : 'New inquiry from Reflection Media');
       try {
         const response = await fetch(endpoint, {
           method: 'POST',
@@ -160,7 +179,9 @@ if (inquiry && typeof inquiry.showModal === 'function') {
           signal: AbortSignal.timeout?.(15000)
         });
         if (!response.ok) throw new Error('Inquiry submission failed');
+        const currentType = type.value;
         form.reset();
+        type.value = currentType;
         setStatus('Thanks! Your inquiry was sent.');
         if (typeof gtag === 'function' && location.hostname === 'www.reflectionmedia.io') {
           gtag('event', 'generate_lead', { page_location: location.origin + location.pathname });
@@ -178,13 +199,14 @@ if (inquiry && typeof inquiry.showModal === 'function') {
     const message = [
       `Name: ${fields.get('name').trim()}`,
       `Email: ${fields.get('email').trim()}`,
+      `Inquiry type: ${isEvent ? 'Event' : 'Project'}`,
       '',
       fields.get('project').trim()
     ].join('\r\n');
     if (typeof gtag === 'function') {
       gtag('event', 'project_email_draft_open', { page_location: location.origin + location.pathname });
     }
-    location.href = `mailto:info@reflectionmedia.io?subject=Project%20Inquiry&body=${encodeURIComponent(message)}`;
+    location.href = `mailto:info@reflectionmedia.io?subject=${isEvent ? 'Event' : 'Project'}%20Inquiry&body=${encodeURIComponent(message)}`;
   });
 }
 
