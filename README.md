@@ -8,19 +8,13 @@ A static, single-page marketing site. No build step. Drop the folder onto any st
 reflection-media-site/
 ├── index.html      ← the entire site (markup + styles + JS inline)
 ├── fonts/          ← 10 PP Editorial Old weights (loaded via @font-face)
-├── images/         ← put jesse.jpg here
+├── images/         ← homepage social preview image
 └── README.md
 ```
 
-## Add the headshot
+## Social preview image
 
-Save Jesse's headshot as `images/jesse.jpg` (4:5 portrait, 1600px wide is plenty). The page loads it automatically. While the file is missing, the page shows a styled placeholder card — no broken image icon.
-
-If you'd rather use a different filename or extension, edit one line in `index.html`:
-
-```html
-<img src="images/jesse.jpg" ... />
-```
+The homepage references `images/jesse.jpg` in its social preview and organization metadata. To change the preview image, update those references and the `og:image:alt` text in `index.html`.
 
 ## External assets used
 

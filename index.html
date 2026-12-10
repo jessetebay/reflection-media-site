@@ -130,14 +130,6 @@
       "description": "Short-form video content built for attention, engagement, and conversion."
     },
     {
-      "@type": "Person",
-      "@id": "https://www.reflectionmedia.io/#jesse",
-      "name": "Jesse Tebay",
-      "jobTitle": "Videographer, editor, and producer",
-      "worksFor": { "@id": "https://www.reflectionmedia.io/#organization" },
-      "knowsAbout": ["RED cinema cameras", "Video production", "Editing", "Corporate storytelling"]
-    },
-    {
       "@type": "VideoObject",
       "@id": "https://www.reflectionmedia.io/#video-1189550658",
       "name": "Reflection Media reel",
@@ -1038,143 +1030,6 @@
     .process-row p { grid-column: 2; }
   }
 
-  /* ============ MEET JESSE — magazine spread ============ */
-  .meet {
-    background: var(--ivory);
-    color: var(--black);
-    overflow: hidden;
-    position: relative;
-    border-top: 1px solid var(--rule-dark);
-  }
-  .meet-grid {
-    display: grid;
-    grid-template-columns: 1.05fr 1fr;
-    gap: clamp(32px, 5vw, 96px);
-    align-items: stretch;
-  }
-  .meet-photo {
-    position: relative;
-    aspect-ratio: 4 / 5;
-    background:
-      radial-gradient(ellipse at 50% 30%, #2a2a2a 0%, #0e0e0e 65%),
-      var(--black);
-    overflow: hidden;
-    border-radius: 4px;
-  }
-  .meet-photo img {
-    position: absolute; inset: 0;
-    width: 100%; height: 100%;
-    object-fit: cover;
-    object-position: center top;
-    filter: contrast(1.02) saturate(0.98);
-    opacity: 0;
-    transition: opacity .6s ease;
-  }
-  .meet-photo img.is-loaded { opacity: 1; }
-  /* Placeholder shown if image fails to load or is missing */
-  .meet-photo .photo-fallback {
-    position: absolute; inset: 0;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    color: var(--ivory);
-    text-align: center;
-    padding: 32px;
-    opacity: 0.85;
-  }
-  .meet-photo .photo-fallback .ring {
-    width: 96px; height: 96px;
-    border-radius: 50%;
-    border: 1px dashed rgba(244,239,230,0.35);
-    display: flex; align-items: center; justify-content: center;
-    margin-bottom: 18px;
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: 32px;
-    opacity: 0.85;
-  }
-  .meet-photo .photo-fallback .lbl {
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.28em;
-    text-transform: uppercase;
-    opacity: 0.7;
-    max-width: 28ch;
-    line-height: 1.7;
-  }
-  .meet-photo .photo-fallback .file {
-    margin-top: 8px;
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 0.18em;
-    opacity: 0.55;
-  }
-  .meet-photo img.is-loaded ~ .photo-fallback { display: none; }
-  .meet-photo .badge {
-    position: absolute;
-    bottom: 24px; left: 24px;
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 0.28em;
-    text-transform: uppercase;
-    color: var(--ivory);
-    background: rgba(10,10,10,0.6);
-    padding: 10px 14px;
-    border-radius: 999px;
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-  }
-  .meet-text {
-    display: flex; flex-direction: column;
-    justify-content: center;
-    padding: 24px 0;
-  }
-  .meet-text h2 {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: clamp(48px, 7vw, 112px);
-    line-height: 0.92;
-    letter-spacing: -0.025em;
-    margin: 0 0 32px;
-    max-width: 12ch;
-  }
-  .meet-text h2 em { font-style: italic; font-weight: 300; }
-  .meet-quote {
-    font-family: var(--serif);
-    font-style: italic;
-    font-weight: 300;
-    font-size: clamp(20px, 1.8vw, 28px);
-    line-height: 1.35;
-    margin: 0 0 28px;
-    max-width: 30ch;
-    opacity: 0.95;
-  }
-  .meet-bio {
-    font-family: var(--sans);
-    font-weight: 400;
-    font-size: clamp(15px, 1.1vw, 17px);
-    line-height: 1.65;
-    margin: 0 0 14px;
-    max-width: 50ch;
-    opacity: 0.78;
-  }
-  .meet-credits {
-    margin-top: 36px;
-    padding-top: 28px;
-    border-top: 1px solid var(--rule-dark);
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 14px 24px;
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-  }
-  .meet-credits dt { opacity: 0.5; }
-  .meet-credits dd { margin: 0; opacity: 0.92; }
-  @media (max-width: 900px) {
-    .meet-grid { grid-template-columns: 1fr; }
-    .meet-photo { aspect-ratio: 4 / 5; max-width: 520px; }
-  }
-
   /* ============ RESULTS — poster-style ============ */
   .results {
     background: var(--ivory);
@@ -1554,50 +1409,6 @@
         <div class="stat">
           <div class="num">03</div>
           <span class="lbl">Built for Results</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ MEET JESSE ============ -->
-  <section class="meet section-pad" id="team">
-    <div class="container">
-      <div class="meet-grid">
-        <figure class="meet-photo">
-          <img
-            src="images/jesse.jpg"
-            alt="Jesse — videographer, editor, and producer at Reflection Media, on set with a RED cinema camera."
-            width="1600"
-            height="2057"
-            loading="lazy"
-            decoding="async"
-            onload="this.classList.add('is-loaded')"
-            onerror="this.style.display='none'" />
-          <div class="photo-fallback" aria-hidden="true">
-            <div class="ring">J</div>
-            <div class="lbl">Headshot landing soon</div>
-            <div class="file">save as: images/jesse.jpg</div>
-          </div>
-          <span class="badge">On Set / Reflection Media</span>
-        </figure>
-
-        <div class="meet-text">
-          <span class="label">Behind the Camera</span>
-          <h2>Meet <em>Jesse.</em></h2>
-          <p class="meet-quote">"A calm, capable set is what turns good footage into great work."</p>
-          <p class="meet-bio">Videographer, editor, and producer with a decade in the A/V industry. Jesse brings the kind of steady, prepared presence that makes shoot days feel effortless — even when the brief evolves mid-take.</p>
-          <p class="meet-bio">Built for the spontaneous reality of interviews, product ads, explainers, and testimonials. He shoots natively in the RED ecosystem and moves fluently across Blackmagic, Sony, and Canon — so the gear bends to the story, never the other way around.</p>
-
-          <dl class="meet-credits">
-            <dt>Role</dt>
-            <dd>DP · Editor · Producer</dd>
-            <dt>Native</dt>
-            <dd>RED Ecosystem</dd>
-            <dt>Fluent</dt>
-            <dd>Blackmagic · Sony · Canon</dd>
-            <dt>Built For</dt>
-            <dd>Interviews · Ads · Explainers · Testimonials</dd>
-          </dl>
         </div>
       </div>
     </div>
