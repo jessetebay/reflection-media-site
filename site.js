@@ -7,44 +7,59 @@ const isPlainClick = (event) => !event.defaultPrevented && event.button === 0 &&
 for (const nav of document.querySelectorAll('.nav[data-navigation]')) {
   const menuToggle = nav.querySelector('.nav-toggle');
   const panel = nav.querySelector('.nav-panel');
-  const work = nav.querySelector('.nav-work');
-  const workToggle = work?.querySelector('.work-toggle');
-  const workMenu = work?.querySelector('.work-menu');
+  const groups = Array.from(nav.querySelectorAll('.nav-group'), (group) => ({
+    group,
+    toggle: group.querySelector('.nav-group-toggle'),
+    menu: group.querySelector('.nav-group-menu')
+  }));
   const isExpanded = (button) => button?.getAttribute('aria-expanded') === 'true';
 
-  const setWorkOpen = (open, restoreFocus = false) => {
-    if (!workToggle) return;
-    workToggle.setAttribute('aria-expanded', String(open));
-    workMenu.hidden = !open;
-    if (restoreFocus) workToggle.focus();
+  const setGroupOpen = ({ toggle, menu }, open, restoreFocus = false) => {
+    toggle.setAttribute('aria-expanded', String(open));
+    menu.hidden = !open;
+    if (restoreFocus) toggle.focus();
   };
   const setPanelOpen = (open, restoreFocus = false) => {
     menuToggle.setAttribute('aria-expanded', String(open));
-    if (!open) setWorkOpen(false);
+    if (!open) groups.forEach((group) => setGroupOpen(group, false));
     if (restoreFocus) menuToggle.focus();
   };
 
-  setWorkOpen(false);
   nav.setAttribute('data-nav-ready', '');
   menuToggle.addEventListener('click', () => setPanelOpen(!isExpanded(menuToggle)));
   narrowNav.addEventListener('change', () => {
     const focusWasInPanel = panel.contains(document.activeElement);
     const focusWasOnToggle = document.activeElement === menuToggle;
+    const focusedGroup = groups.find(({ menu }) => menu.contains(document.activeElement));
     setPanelOpen(false, narrowNav.matches && focusWasInPanel);
     if (!narrowNav.matches && focusWasOnToggle) panel.querySelector('a').focus();
+    else if (!narrowNav.matches && focusedGroup) focusedGroup.toggle.focus();
   });
 
-  if (workToggle) {
-    workToggle.hidden = false;
-    workToggle.addEventListener('click', () => setWorkOpen(!isExpanded(workToggle)));
-    work.addEventListener('pointerenter', (event) => {
-      if (!narrowNav.matches && hoverNav.matches && event.pointerType === 'mouse') setWorkOpen(true);
+  for (const disclosure of groups) {
+    const { group, toggle, menu } = disclosure;
+    const others = groups.filter((other) => other !== disclosure);
+    const open = () => {
+      others.forEach((other) => setGroupOpen(other, false));
+      setGroupOpen(disclosure, true);
+    };
+    setGroupOpen(disclosure, false);
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => {
+      if (isExpanded(toggle)) setGroupOpen(disclosure, false);
+      else open();
     });
-    work.addEventListener('pointerleave', () => {
-      if (!narrowNav.matches && !workMenu.contains(document.activeElement)) setWorkOpen(false);
+    group.addEventListener('pointerenter', (event) => {
+      if (!narrowNav.matches && hoverNav.matches && event.pointerType === 'mouse' &&
+          !others.some((other) => other.menu.contains(document.activeElement))) open();
     });
-    work.addEventListener('focusout', (event) => {
-      if (!narrowNav.matches && !work.contains(event.relatedTarget) && !work.matches(':hover')) setWorkOpen(false);
+    group.addEventListener('pointerleave', () => {
+      if (!narrowNav.matches && !menu.contains(document.activeElement)) setGroupOpen(disclosure, false);
+    });
+    group.addEventListener('focusout', (event) => {
+      if (!narrowNav.matches && !group.contains(event.relatedTarget) && !group.matches(':hover')) {
+        setGroupOpen(disclosure, false);
+      }
     });
   }
 
@@ -58,8 +73,9 @@ for (const nav of document.querySelectorAll('.nav[data-navigation]')) {
   });
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape' || event.defaultPrevented) return;
-    if (isExpanded(workToggle)) {
-      setWorkOpen(false, work.contains(document.activeElement));
+    const expanded = groups.find(({ toggle }) => isExpanded(toggle));
+    if (expanded) {
+      setGroupOpen(expanded, false, expanded.group.contains(document.activeElement));
     } else if (isExpanded(menuToggle)) {
       setPanelOpen(false, panel.contains(document.activeElement));
     }
@@ -105,14 +121,60 @@ for (const preview of document.querySelectorAll('.video-preview')) {
 
 const inquiry = document.getElementById('project-inquiry');
 if (inquiry && typeof inquiry.showModal === 'function') {
+  const form = inquiry.querySelector('.inquiry-form');
+  const submit = form.querySelector('.inquiry-submit');
+  const status = inquiry.querySelector('.inquiry-status');
+  const endpoint = form.dataset.formspreeUrl;
+  const canSend = /^https:\/\/formspree\.io\/f\/[a-z0-9]+$/i.test(endpoint);
+  const setStatus = (message, error = false) => {
+    status.toggleAttribute('data-error', error);
+    status.textContent = message;
+  };
+  let sending = false;
+
+  if (canSend) submit.textContent = 'Send Inquiry';
   document.querySelector('[data-project-inquiry]').addEventListener('click', (event) => {
     if (!isPlainClick(event)) return;
     event.preventDefault();
     inquiry.showModal();
   });
-  inquiry.querySelector('.inquiry-form').addEventListener('submit', (event) => {
+  inquiry.addEventListener('close', () => {
+    if (!sending) setStatus('');
+  });
+  form.addEventListener('submit', async (event) => {
     event.preventDefault();
-    const fields = new FormData(event.currentTarget);
+    if (sending) return;
+    const fields = new FormData(form);
+    if (canSend) {
+      sending = true;
+      submit.setAttribute('aria-disabled', 'true');
+      submit.textContent = 'Sending...';
+      setStatus('Sending your inquiry...');
+      fields.set('subject', 'New inquiry from Reflection Media');
+      try {
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: fields,
+          redirect: 'error',
+          signal: AbortSignal.timeout?.(15000)
+        });
+        if (!response.ok) throw new Error('Inquiry submission failed');
+        form.reset();
+        setStatus('Thanks! Your inquiry was sent.');
+        if (typeof gtag === 'function' && location.hostname === 'www.reflectionmedia.io') {
+          gtag('event', 'generate_lead', { page_location: location.origin + location.pathname });
+        }
+      } catch {
+        setStatus("We couldn't confirm your inquiry was sent. Please try again or email us directly.", true);
+      } finally {
+        sending = false;
+        submit.removeAttribute('aria-disabled');
+        submit.textContent = 'Send Inquiry';
+      }
+      return;
+    }
+
     const message = [
       `Name: ${fields.get('name').trim()}`,
       `Email: ${fields.get('email').trim()}`,

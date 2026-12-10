@@ -35,13 +35,13 @@ The portfolio uses standard `player.vimeo.com/video/{ID}` URLs. If a video shows
 
 Alternatively, grab the official `<iframe>` embed code from Vimeo and paste it over the existing one.
 
-## Booking link
+## Contact and booking
 
-Both `Get a Quote` and `Start a Project` route to your Google Calendar appointment URL. Search-and-replace this string if the URL ever changes:
+The `Schedule an Intro Call` buttons use your Google Calendar appointment URL. `Connect With Us` and the footer email link open a message to `info@reflectionmedia.io`.
 
-```
-https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0l6gLzGVscoM7kstjesSZBg75LzFBwXCjKDgVEwJFN16A7efqFNBro5NYcolh-IVgV-rFoZMfj
-```
+The `Tell Us About Your Project` form submits to Formspree. Its email workflow sends to `jesse@reflectionmedia.io`, the inbox behind the public `info@reflectionmedia.io` forwarding address.
+
+To change the form, copy the public `https://formspree.io/f/...` endpoint from the [Formspree dashboard](https://formspree.io/forms/) into `data-formspree-url` on the homepage inquiry form. Do not use an API key here. Send one labeled test inquiry and check the target inbox. If no endpoint is configured, the form opens an email draft instead. The production site records a `generate_lead` event only after Formspree accepts a submission; it does not include form field values.
 
 ## Deploy
 

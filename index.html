@@ -73,7 +73,9 @@
         "Customer testimonial videos",
         "Product explainer videos",
         "Brand storytelling",
-        "Social media video content"
+        "Social media video content",
+        "Corporate event video production",
+        "Live event recording and livestreaming"
       ],
       "sameAs": [
         "https://vimeo.com/user/243801408"
@@ -410,56 +412,6 @@
   .nav-links a:hover::after {
     opacity: 1;
     transform: scaleX(1);
-  }
-  .nav-work {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-  }
-  .work-menu {
-    position: absolute;
-    top: calc(100% + 12px);
-    left: 50%;
-    min-width: 230px;
-    display: grid;
-    gap: 2px;
-    padding: 12px;
-    background: rgba(244,239,230,0.96);
-    color: var(--black);
-    border: 1px solid rgba(10,10,10,0.12);
-    box-shadow: 0 24px 70px -42px rgba(10,10,10,0.7);
-    backdrop-filter: blur(18px) saturate(140%);
-    -webkit-backdrop-filter: blur(18px) saturate(140%);
-    transform: translateX(-50%);
-  }
-  .work-menu[hidden] { display: none; }
-  .work-menu::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 100%;
-    height: 14px;
-  }
-  @media (min-width: 1001px) {
-    .nav:not([data-nav-ready]) .nav-work:not(:hover):not(:focus-within) .work-menu {
-      display: none;
-    }
-  }
-  .nav-links .work-menu a {
-    display: block;
-    padding: 11px 12px;
-    font-size: 11px;
-    line-height: 1;
-    opacity: 0.78;
-  }
-  .nav-links .work-menu a::after {
-    display: none;
-  }
-  .nav-links .work-menu a:hover,
-  .nav-links .work-menu a:focus-visible {
-    opacity: 1;
-    background: rgba(10,10,10,0.06);
   }
   .nav-cta {
     border: 1px solid currentColor;
@@ -1246,6 +1198,10 @@
     cursor: pointer;
   }
   .final .inquiry-dialog p { margin: 16px 0 0; font-size: 14px; }
+  .final .inquiry-dialog .inquiry-status:empty { margin: 0; }
+  .final .inquiry-dialog .inquiry-status { opacity: 1; }
+  .inquiry-status[data-error] { color: #8e2525; }
+  .inquiry-submit[aria-disabled="true"] { cursor: wait; opacity: 0.72; }
   .inquiry-dialog p a { text-decoration: underline; overflow-wrap: anywhere; }
   @media (max-width: 720px) {
     .final .cta-row {
@@ -1367,13 +1323,22 @@
     <div class="nav-panel" id="primary-links">
       <div class="nav-links">
         <a href="#about">About</a>
-        <a href="#services">Services</a>
-        <div class="nav-work">
-          <a href="#work">Work</a>
-          <button class="work-toggle" type="button" aria-label="Work pages" aria-expanded="false" aria-controls="work-pages" hidden>
+        <div class="nav-group">
+          <a href="#services">Services</a>
+          <button class="nav-group-toggle" type="button" aria-label="Services pages" aria-expanded="false" aria-controls="service-pages" hidden>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
           </button>
-          <div class="work-menu" id="work-pages">
+          <div class="nav-group-menu" id="service-pages">
+            <a href="#services">All Services</a>
+            <a href="services/event-production/">Corporate Events &amp; Livestreaming</a>
+          </div>
+        </div>
+        <div class="nav-group">
+          <a href="#work">Work</a>
+          <button class="nav-group-toggle" type="button" aria-label="Work pages" aria-expanded="false" aria-controls="work-pages" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="nav-group-menu" id="work-pages">
             <a href="work/brand-story/">Brand Story</a>
             <a href="work/product-explainer/">Explainer</a>
             <a href="work/training-video/">Training</a>
@@ -1402,8 +1367,8 @@
       </h1>
       <p class="sub">Strategic video production for businesses that need to explain what they do, train their teams, and earn customer trust.</p>
       <div class="cta-row">
-        <a class="btn" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0l6gLzGVscoM7kstjesSZBg75LzFBwXCjKDgVEwJFN16A7efqFNBro5NYcolh-IVgV-rFoZMfj" target="_blank" rel="noopener">
-          Schedule an Intro Call <span class="arrow" aria-hidden="true">→</span>
+        <a class="btn" href="mailto:info@reflectionmedia.io">
+          Connect With Us <span class="arrow" aria-hidden="true">→</span>
         </a>
         <a class="btn ghost" href="#work">View Our Work <span class="arrow">↓</span></a>
       </div>
@@ -1515,6 +1480,14 @@
           <p class="tag">Content designed to perform — not just fill a feed.</p>
           <p>Short-form videos built for attention, engagement, and conversion.</p>
           <a class="example" href="#studio-cuts">View short-form examples</a>
+        </article>
+
+        <article class="service">
+          <span class="num">06 / Events</span>
+          <h3>Corporate Events &amp; <em>Livestreaming</em></h3>
+          <p class="tag">Capture the room and reach the people who can't be there.</p>
+          <p>We film conventions and live events, with recording and livestreaming options for on-site and remote audiences.</p>
+          <a class="example" href="services/event-production/">Explore event services</a>
         </article>
       </div>
     </div>
@@ -1727,7 +1700,7 @@
         </button>
       </form>
       <h2 id="inquiry-title">Tell us about your project.</h2>
-      <form class="inquiry-form" method="dialog">
+      <form class="inquiry-form" method="dialog" data-formspree-url="https://formspree.io/f/mkjbodyy">
         <label for="inquiry-name">Name</label>
         <input id="inquiry-name" name="name" autocomplete="name" maxlength="100" required autofocus />
         <label for="inquiry-email">Email</label>
@@ -1736,6 +1709,7 @@
         <textarea id="inquiry-project" name="project" rows="4" maxlength="1500" required></textarea>
         <button class="inquiry-submit" type="submit">Open Email Draft</button>
       </form>
+      <p class="inquiry-status" role="status" aria-atomic="true"></p>
       <p><a href="mailto:info@reflectionmedia.io">Email info@reflectionmedia.io</a></p>
     </dialog>
   </section>
@@ -1783,7 +1757,7 @@
 
     // Primary nav underline — follows the section currently occupying the reading area.
     (function navActiveSection() {
-      const navLinks = Array.from(document.querySelectorAll('#siteNav .nav-links a[href^="#"]'));
+      const navLinks = Array.from(document.querySelectorAll('#siteNav .nav-links > a[href^="#"], #siteNav .nav-group > a[href^="#"]'));
       const trackedSections = navLinks
         .map((link) => {
           const id = link.getAttribute('href').slice(1);
