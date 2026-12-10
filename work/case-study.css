@@ -54,6 +54,17 @@ body {
   text-rendering: optimizeLegibility;
 }
 a { color: inherit; text-decoration: none; }
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--black);
+  color: var(--ivory);
+  transform: translateY(-150%);
+}
+.skip-link:focus { transform: none; }
 
 .nav {
   position: sticky;
@@ -76,7 +87,6 @@ a { color: inherit; text-decoration: none; }
   font-family: var(--serif);
   font-style: italic;
   font-size: 23px;
-  letter-spacing: -0.02em;
 }
 .brand-mark {
   width: 30px;
@@ -148,7 +158,7 @@ a { color: inherit; text-decoration: none; }
 }
 
 .hero {
-  padding: clamp(72px, 9vw, 140px) var(--pad-x) clamp(40px, 6vw, 84px);
+  padding: 52px var(--pad-x) 36px;
 }
 .container {
   max-width: var(--maxw);
@@ -167,7 +177,7 @@ a { color: inherit; text-decoration: none; }
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 28px;
+  margin-bottom: 16px;
 }
 .eyebrow::before,
 .label::before {
@@ -179,25 +189,25 @@ a { color: inherit; text-decoration: none; }
 }
 .kicker {
   display: grid;
-  grid-template-columns: 0.8fr 1.2fr;
-  gap: clamp(28px, 5vw, 96px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.7fr);
+  gap: 40px;
   align-items: end;
 }
 h1 {
   font-family: var(--serif);
-  font-size: clamp(56px, 9vw, 142px);
+  font-size: 72px;
   font-weight: 400;
-  line-height: 0.9;
-  letter-spacing: -0.025em;
+  line-height: 0.96;
+  letter-spacing: 0;
   margin: 0;
-  max-width: 10ch;
+  overflow-wrap: break-word;
 }
 h1 em,
 h2 em,
 .next-card em { font-style: italic; font-weight: 300; }
 .summary {
   max-width: 48ch;
-  font-size: clamp(16px, 1.25vw, 20px);
+  font-size: 17px;
   line-height: 1.65;
   margin: 0;
   opacity: 0.82;
@@ -207,7 +217,7 @@ h2 em,
   padding: 0 var(--pad-x) clamp(72px, 9vw, 120px);
 }
 .watch-frame {
-  max-width: var(--maxw);
+  max-width: 1120px;
   margin: 0 auto;
   background: var(--black);
   border-radius: 4px;
@@ -217,6 +227,7 @@ h2 em,
 .ratio {
   position: relative;
   aspect-ratio: 16 / 9;
+  background: var(--video-poster, none) center / cover no-repeat;
 }
 .ratio iframe {
   position: absolute;
@@ -226,7 +237,7 @@ h2 em,
   border: 0;
 }
 .watch-meta {
-  max-width: var(--maxw);
+  max-width: 1120px;
   margin: 18px auto 0;
   display: flex;
   justify-content: space-between;
@@ -266,6 +277,7 @@ h2 {
 .detail-stack {
   display: grid;
   gap: 28px;
+  margin: 0;
 }
 .detail-row {
   display: grid;
@@ -275,12 +287,14 @@ h2 {
   border-top: 1px solid var(--rule);
 }
 .detail-row:last-child { border-bottom: 1px solid var(--rule); }
-.detail-row p {
+.detail-row p,
+.detail-row dd {
   margin: 0;
   max-width: 62ch;
   line-height: 1.65;
   opacity: 0.82;
 }
+.details-grid > h2 { margin: 0; }
 
 .outcomes {
   padding: var(--pad-y) var(--pad-x);
@@ -381,18 +395,26 @@ h2 {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
+  min-height: 54px;
+  max-width: 100%;
+  gap: 10px;
   border: 1px solid var(--black);
   border-radius: 999px;
-  padding: 0 22px;
+  padding: 12px 22px;
   font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.22em;
+  font-size: 12px;
+  letter-spacing: 0;
   text-transform: uppercase;
 }
 .btn.dark {
   background: var(--black);
   color: var(--ivory);
+}
+.back-link {
+  display: inline-block;
+  margin-top: 24px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 footer {
@@ -414,22 +436,9 @@ footer {
 }
 
 @media (max-width: 900px) {
-  .nav {
-    height: auto;
-    min-height: 72px;
-    flex-wrap: wrap;
-    padding-block: 14px;
-  }
-  .nav-links {
-    order: 3;
-    flex: 0 0 100%;
-    justify-content: flex-start;
-    overflow-x: auto;
-    padding-bottom: 2px;
-  }
-  .nav-links a {
-    flex: 0 0 auto;
-  }
+  .hero { padding-block: 38px 28px; }
+  h1 { font-size: 56px; }
+  .kicker { gap: 16px; }
   .kicker,
   .details-grid,
   .next-grid { grid-template-columns: 1fr; }
@@ -437,4 +446,14 @@ footer {
   .detail-row { grid-template-columns: 1fr; gap: 12px; }
   .watch-meta,
   .foot { display: grid; }
+}
+
+@media (max-width: 560px) {
+  h1 { font-size: 46px; }
+  .btn-row { max-width: 360px; margin-inline: auto; }
+  .btn-row .btn { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
