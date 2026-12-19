@@ -85,21 +85,25 @@ for (const nav of document.querySelectorAll('.nav[data-navigation]')) {
 const heroReel = document.getElementById('heroVideo');
 const reelToggle = document.querySelector('.reel-toggle');
 if (heroReel && reelToggle) {
-  reelToggle.hidden = false;
-  reelToggle.addEventListener('click', () => {
-    const playing = reelToggle.getAttribute('aria-pressed') === 'true';
+  const setReelPlaying = (playing) => {
     if (playing) {
-      heroReel.replaceChildren();
-    } else {
       const player = document.createElement('iframe');
-      player.src = heroReel.dataset.src;
       player.title = 'Reflection Media background reel';
       player.allow = 'autoplay';
       player.tabIndex = -1;
-      heroReel.append(player);
+      player.src = heroReel.dataset.src;
+      heroReel.replaceChildren(player);
+    } else {
+      heroReel.replaceChildren();
     }
-    reelToggle.setAttribute('aria-pressed', String(!playing));
-    reelToggle.title = playing ? 'Play background reel' : 'Stop background reel';
+    reelToggle.setAttribute('aria-pressed', String(playing));
+    reelToggle.title = playing ? 'Stop background reel' : 'Play background reel';
+  };
+
+  setReelPlaying(!window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  reelToggle.hidden = false;
+  reelToggle.addEventListener('click', () => {
+    setReelPlaying(reelToggle.getAttribute('aria-pressed') !== 'true');
   });
 }
 
