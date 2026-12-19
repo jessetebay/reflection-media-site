@@ -1,70 +1,210 @@
 .event-intro {
-  padding: 68px var(--pad-x) 60px;
+  position: relative;
+  isolation: isolate;
+  padding: 60px var(--pad-x) 64px;
+  color: var(--ivory);
+  background: var(--black);
 }
-.event-intro h1 { max-width: 18ch; }
-.event-intro .summary { margin-block: 22px 26px; }
-.event-services {
-  padding: 54px var(--pad-x) 68px;
+.event-photo,
+.event-intro::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.event-photo {
+  object-fit: cover;
+  object-position: 50% 32%;
+  z-index: -2;
+}
+.event-intro::before {
+  content: "";
+  background: linear-gradient(90deg, rgba(0,0,0,.84), rgba(0,0,0,.55) 38%, transparent 77%);
+}
+.event-intro .eyebrow { opacity: .9; }
+.event-intro h1 {
+  font-size: 94px;
+  line-height: 1;
+}
+.event-intro h1 em { display: block; }
+.event-intro .summary {
+  max-width: 46ch;
+  margin-block: 18px 26px;
+  opacity: 1;
+  text-wrap: pretty;
+}
+.btn {
+  color: var(--black);
+  background: var(--ivory);
+  border-color: var(--ivory);
+  text-align: center;
+}
+.btn:hover,
+.btn:focus-visible {
   background: var(--black);
   color: var(--ivory);
 }
 .event-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 42px;
+  gap: 32px;
+}
+.event-grid p {
+  margin: 0;
+  line-height: 1.6;
+  opacity: .82;
+  text-wrap: pretty;
+}
+.event-services,
+.cta {
+  padding: 72px var(--pad-x);
+  background: var(--black);
+  color: var(--ivory);
+}
+.event-services .event-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  row-gap: 16px;
 }
 .event-services article {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
   border-top: 1px solid var(--rule);
   padding-top: 22px;
 }
-.event-grid h2 {
-  max-width: none;
-  margin: 16px 0 12px;
-  font-size: 40px;
-  line-height: 1.08;
+h2 {
   letter-spacing: 0;
-}
-.event-grid p {
-  max-width: 52ch;
+  max-width: none;
   margin: 0;
-  line-height: 1.65;
-  opacity: 0.82;
+  line-height: 1.08;
+  text-wrap: balance;
 }
+.event-services h2 { font-size: 36px; }
+.event-services em { display: block; }
 .event-work {
-  padding: 65px var(--pad-x) 76px;
-  border-bottom: 1px solid var(--rule-dark);
+  padding: 60px var(--pad-x) 58px;
 }
 .event-work h2 {
-  max-width: none;
-  margin: 0 0 30px;
-  font-size: 56px;
-  letter-spacing: 0;
+  margin-bottom: 28px;
+  font-size: 48px;
 }
-.event-videos .watch-frame { margin-bottom: 22px; }
+.featured-productions h2 { font-size: 60px; }
+.event-videos article {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.event-videos .watch-frame {
+  width: 100%;
+  background: var(--black);
+  box-shadow: none;
+}
+.video-preview {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  inset: 0;
+}
+.video-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.video-preview::after {
+  content: "";
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.78);
+  background: rgba(10,10,10,.76) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='m9 5 11 7-11 7z'/%3E%3C/svg%3E") center / 30px no-repeat;
+}
+.video-preview:hover::after,
+.video-preview:focus-visible::after { background-color: var(--black); }
+.video-preview:focus-visible { outline: 3px solid var(--ivory); outline-offset: -5px; }
+.film-meta {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 18px;
+  font: 12px var(--mono);
+  text-transform: uppercase;
+  opacity: .72;
+}
 .event-videos h3 {
-  margin: 8px 0;
+  margin: 14px 0 8px;
   font-family: var(--serif);
   font-size: 34px;
   font-weight: 400;
   line-height: 1.1;
+}
+.featured-productions h3 { font-size: 44px; }
+.event-videos h3 em { font-weight: 300; }
+.event-videos p {
+  max-width: 56ch;
+  margin-bottom: 10px;
 }
 .event-video-link {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   min-height: 44px;
-  margin-top: 8px;
+  margin-top: auto;
   font-family: var(--mono);
   font-size: 11px;
   text-transform: uppercase;
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+.cta h2 { font-size: 64px; max-width: none; margin-bottom: 16px; }
+.cta p { margin-bottom: 26px; }
+.back-link { font-size: 14px; }
+footer { border-top: 1px solid var(--rule); }
+
+@media (max-width: 1100px) {
+  .event-services h2 { font-size: 30px; }
+  .event-intro h1 { font-size: 80px; }
+  .event-grid { column-gap: 24px; }
+}
+@media (max-width: 900px) {
+  .event-services .event-grid { grid-template-columns: 1fr; row-gap: 30px; }
+  .event-services article { grid-row: auto; grid-template-rows: auto; gap: 12px; }
+  .event-services em { display: inline; }
+  .event-services h2 { font-size: 34px; text-wrap: initial; }
+  .featured-productions h3 { font-size: 36px; }
+  .event-intro .summary { max-width: 40ch; }
+}
+@media (max-height: 780px) and (min-width: 721px) {
+  .event-intro { padding-block: 38px 42px; }
+  .event-intro h1 { font-size: 74px; }
+  .event-work { padding-top: 40px; }
+}
 @media (max-width: 720px) {
-  .event-intro { padding-block: 44px 40px; }
-  .event-services { padding-block: 40px 48px; }
-  .event-grid { grid-template-columns: 1fr; gap: 30px; }
-  .event-grid h2 { font-size: 32px; }
-  .event-work { padding-block: 44px 52px; }
-  .event-work h2 { font-size: 42px; }
+  .event-intro { padding-block: 72px 44px; }
+  .event-photo { object-position: 73% center; }
+  .event-intro::before {
+    background: linear-gradient(0deg, rgba(0,0,0,.87), rgba(0,0,0,.54) 45%, transparent 85%),
+                linear-gradient(90deg, rgba(0,0,0,.55), transparent 83%);
+  }
+  .event-intro h1 { font-size: 62px; }
+  .event-intro .summary { font-size: 16px; line-height: 1.55; }
+  .event-services, .cta { padding-block: 48px; }
+  .event-grid { grid-template-columns: 1fr; gap: 36px; }
+  .event-work { padding-block: 40px; }
+  .event-work h2 { font-size: 40px; margin-bottom: 22px; }
+  .event-services h2, .event-videos h3 { font-size: 32px; }
+  .featured-productions h3 { font-size: 36px; }
+  .video-preview::after { width: 50px; height: 50px; }
+  .cta h2 { font-size: 46px; }
+}
+@media (max-width: 480px) {
+  .event-intro { padding-top: 118px; }
+  .event-intro h1 { font-size: 54px; }
+  .event-work h2 { font-size: 34px; }
+}
+@media (max-width: 370px) {
+  .event-intro h1 { font-size: 48px; }
+  .event-work h2 { font-size: 30px; }
+  .btn { padding-inline: 16px; font-size: 11px; }
 }

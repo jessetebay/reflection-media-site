@@ -78,6 +78,7 @@
         "Product explainer videos",
         "Brand storytelling",
         "Social media video content",
+        "Live event production",
         "Corporate event video production",
         "Live event recording and livestreaming"
       ],
@@ -89,7 +90,8 @@
         { "@id": "https://www.reflectionmedia.io/#testimonial-video-service" },
         { "@id": "https://www.reflectionmedia.io/#explainer-video-service" },
         { "@id": "https://www.reflectionmedia.io/#brand-story-service" },
-        { "@id": "https://www.reflectionmedia.io/#social-video-service" }
+        { "@id": "https://www.reflectionmedia.io/#social-video-service" },
+        { "@id": "https://www.reflectionmedia.io/services/event-production/#service" }
       ]
     },
     {
@@ -136,6 +138,14 @@
       "provider": { "@id": "https://www.reflectionmedia.io/#organization" },
       "areaServed": "United States",
       "description": "Short-form video content built for attention, engagement, and conversion."
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.reflectionmedia.io/services/event-production/#service",
+      "name": "Live Event Production",
+      "url": "https://www.reflectionmedia.io/services/event-production/",
+      "provider": { "@id": "https://www.reflectionmedia.io/#organization" },
+      "description": "Multicamera video, sound, lighting, and livestreaming for conferences, conventions, and concerts."
     },
     {
       "@type": "VideoObject",
@@ -709,17 +719,10 @@
   .services-head .h-section { margin: 0; max-width: 18ch; }
   .services-grid {
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: clamp(14px, 1.5vw, 22px);
     margin-top: 32px;
   }
-  /* Row 1 — three equal columns */
-  .service:nth-child(1),
-  .service:nth-child(2),
-  .service:nth-child(3) { grid-column: span 2; }
-  /* Row 2 — two wider columns */
-  .service:nth-child(4),
-  .service:nth-child(5) { grid-column: span 3; }
   .service {
     background: var(--ivory);
     color: var(--black);
@@ -789,17 +792,10 @@
     font-size: 14px;
   }
   @media (max-width: 1000px) {
-    .services-grid { grid-template-columns: repeat(2, 1fr); }
-    .service:nth-child(1),
-    .service:nth-child(2),
-    .service:nth-child(3),
-    .service:nth-child(4),
-    .service:nth-child(5) { grid-column: span 1; }
-    .service:nth-child(5) { grid-column: span 2; }
+    .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 640px) {
     .services-grid { grid-template-columns: 1fr; }
-    .service:nth-child(5) { grid-column: span 1; }
   }
 
   /* ============ PORTFOLIO ============ */
@@ -1272,7 +1268,7 @@
           </button>
           <div class="nav-group-menu" id="service-pages">
             <a href="#services">Brand &amp; Business Video</a>
-            <a href="services/event-production/">Corporate Events &amp; Livestreaming</a>
+            <a href="services/event-production/">Live Event Production</a>
           </div>
         </div>
         <div class="nav-group">
@@ -1426,10 +1422,10 @@
 
         <article class="service">
           <span class="num">06 / Events</span>
-          <h3>Corporate Events &amp; <em>Livestreaming</em></h3>
-          <p class="tag">Capture the room and reach the people who can't be there.</p>
-          <p>We film conventions and live events, with recording and livestreaming options for on-site and remote audiences.</p>
-          <a class="example" href="services/event-production/">Explore event services</a>
+          <h3>Live Event <em>Production</em></h3>
+          <p class="tag">From conference keynotes to live concerts.</p>
+          <p>We bring cameras, sound, lighting, and livestreaming together for audiences in the room and online.</p>
+          <a class="example" href="services/event-production/">Explore live event production</a>
         </article>
       </div>
     </div>
