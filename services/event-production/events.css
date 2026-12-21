@@ -90,6 +90,8 @@ h2 {
   font-size: 48px;
 }
 .featured-productions h2 { font-size: 60px; }
+/* Keep the section heading in view below the sticky navigation on arrival. */
+#bless-god-summit { scroll-margin-top: 192px; }
 .event-videos article {
   display: flex;
   flex-direction: column;
@@ -193,6 +195,7 @@ footer { border-top: 1px solid var(--rule); }
   .event-grid { grid-template-columns: 1fr; gap: 36px; }
   .event-work { padding-block: 40px; }
   .event-work h2 { font-size: 40px; margin-bottom: 22px; }
+  #bless-god-summit { scroll-margin-top: 156px; }
   .event-services h2, .event-videos h3 { font-size: 32px; }
   .featured-productions h3 { font-size: 36px; }
   .video-preview::after { width: 50px; height: 50px; }

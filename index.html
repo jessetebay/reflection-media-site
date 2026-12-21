@@ -10,7 +10,7 @@
 <link rel="canonical" href="https://www.reflectionmedia.io/" />
 <meta name="theme-color" content="#0A0A0A" />
 <link rel="preload" as="image" href="images/vimeo-1189550658.jpg" />
-<script src="site.js?v=reel-autoplay" defer></script>
+<script src="site.js?v=work-click" defer></script>
 <script src="homepage-analytics.js" defer></script>
 
 <meta property="og:type" content="website" />
@@ -536,9 +536,10 @@
     font-size: clamp(16px, 1.2vw, 19px);
     line-height: 1.6;
     max-width: 54ch;
+    text-wrap: pretty;
     margin: 0 0 36px;
     opacity: 0.92;
-    letter-spacing: -0.005em;
+    letter-spacing: 0;
   }
   .cta-row { display: flex; gap: 14px; flex-wrap: wrap; }
   .btn {
@@ -581,6 +582,34 @@
   }
   .btn:hover .arrow { transform: translateX(4px); }
 
+  .hero-event-link {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 6px;
+    width: fit-content;
+    min-height: 44px;
+    margin-top: 12px;
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: 0;
+  }
+  .hero-event-link strong {
+    font-weight: 600;
+    text-decoration: underline rgba(244,239,230,0.65);
+    text-underline-offset: 4px;
+  }
+  .hero-event-link:is(:hover, :focus-visible) strong { text-decoration-color: currentColor; }
+  .hero-event-link:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+  @media (max-width: 600px) and (max-height: 740px) {
+    .hero { padding-top: 88px; }
+    .hero .eyebrow { display: none; }
+    .hero h1 { margin-bottom: 18px; }
+    .hero p.sub { margin-bottom: 22px; }
+    .hero .cta-row { gap: 10px; }
+    .hero .btn { flex: 1 1 auto; gap: 4px; padding: 13px 8px; letter-spacing: 0; }
+  }
+
   .hero-meta {
     position: absolute;
     left: var(--pad-x);
@@ -601,13 +630,17 @@
 
   /* ============ FEATURED PROJECTS ============ */
   .featured { padding: 28px var(--pad-x) 56px; border-bottom: 1px solid var(--rule-dark); }
-  .featured-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .featured-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
   .featured a { display: block; }
   .featured img { width: 100%; aspect-ratio: 16 / 9; height: auto; object-fit: cover; border-radius: 4px; }
   .featured h3 { font-family: var(--serif); font-size: 32px; font-weight: 400; margin: 12px 0 0; }
   .featured p { margin: 4px 0 0; }
-  .featured a:hover h3 { text-decoration: underline; text-underline-offset: 5px; }
-  @media (max-width: 560px) {
+  .featured a:is(:hover, :focus-visible) h3 { text-decoration: underline; text-underline-offset: 5px; }
+  @media (min-width: 721px) and (max-width: 900px) {
+    .featured h3 { font-size: 26px; }
+    .featured-grid { gap: 16px; }
+  }
+  @media (max-width: 720px) {
     .featured-grid { grid-template-columns: 1fr; }
     .featured { padding-bottom: 40px; }
   }
@@ -1303,13 +1336,17 @@
         Reflect <em>Your</em> Brand.<br/>
         Amplify <em>Your</em> Message.
       </h1>
-      <p class="sub">Strategic video production for businesses that need to explain what they do, train their teams, and earn customer trust.</p>
+      <p class="sub">Strategic video production for brands, businesses, and live events. From corporate storytelling to multicamera livestreams.</p>
       <div class="cta-row">
         <a class="btn" href="mailto:info@reflectionmedia.io">
           Connect With Us <span class="arrow" aria-hidden="true">→</span>
         </a>
-        <a class="btn ghost" href="#work">View Our Work <span class="arrow">↓</span></a>
+        <a class="btn ghost" href="#work" data-analytics-event="view_our_work_click">View Our Work <span class="arrow" aria-hidden="true">↓</span></a>
       </div>
+      <a class="hero-event-link" href="services/event-production/" data-analytics-event="live_event_production_click">
+        <span>Planning an event?</span>
+        <span><strong>Explore Live Event Production</strong> <span aria-hidden="true">&rarr;</span></span>
+      </a>
     </div>
 
     <div class="hero-meta" aria-hidden="true">
@@ -1329,6 +1366,11 @@
           <img src="images/vimeo-1189475593.jpg" alt="" width="640" height="360" loading="lazy" />
           <h3>Brand Story</h3>
           <p>Shoot planning and same-day footage delivery.</p>
+        </a>
+        <a href="services/event-production/#bless-god-summit">
+          <img src="images/live-event-production.jpg" alt="" width="1920" height="1080" loading="lazy" />
+          <h3>Bless God Summit</h3>
+          <p>Four days of live production across two venues.</p>
         </a>
         <a href="work/product-explainer/">
           <img src="images/vimeo-1189475388.jpg" alt="" width="640" height="360" loading="lazy" />

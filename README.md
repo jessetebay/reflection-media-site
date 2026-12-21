@@ -45,6 +45,10 @@ To change the form, copy the public `https://formspree.io/f/...` endpoint from t
 
 ## Homepage analytics
 
+The hero's **View Our Work** button sends `view_our_work_click` once per activation instead of `internal_navigation_click`. The header's Work link still uses `internal_navigation_click`. Compare the button's event count and total users with the Work section's reach separately: clicking the button is not the same as viewing the section.
+
+The hero's **Explore Live Event Production** link sends `live_event_production_click` once per activation. This excludes the Services menu, the service listing, and the Bless God Summit featured project, which links directly to the case study.
+
 The homepage sends two GA4 engagement events, once per milestone or section per page load:
 
 - `homepage_scroll_depth`: `homepage_depth` is `25%`, `50%`, `75%`, or `90%`, measured at the bottom of the viewport while scrolling.

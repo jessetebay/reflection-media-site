@@ -227,6 +227,7 @@ document.addEventListener('click', (event) => {
   else if (href.startsWith('mailto:')) eventName = 'email_click';
   else if (href.startsWith('tel:')) eventName = 'phone_click';
   else if (href.includes('vimeo.com')) eventName = 'portfolio_video_click';
+  else if (link.dataset.analyticsEvent) eventName = link.dataset.analyticsEvent;
   else if (link.hash) eventName = 'internal_navigation_click';
 
   gtag('event', eventName, {
